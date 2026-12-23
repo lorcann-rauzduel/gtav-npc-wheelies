@@ -42,7 +42,7 @@ namespace StreetRiders
         {
             if (_groupConfigs.Count == 0)
             {
-                Notification.PostTicker("~r~Riders TEST: No groups configured!", true);
+                Notification.Show("~r~Riders TEST: No groups configured!", true);
                 return;
             }
 
@@ -59,7 +59,7 @@ namespace StreetRiders
             float spawnHeading;
             if (!FindRoadNode(playerPos, 30f, 60f, out spawnPos, out spawnHeading))
             {
-                Notification.PostTicker("~r~Riders TEST: No road node found nearby!", true);
+                Notification.Show("~r~Riders TEST: No road node found nearby!", true);
                 return;
             }
 
@@ -132,12 +132,12 @@ namespace StreetRiders
 
             if (bikeModels.Count == 0)
             {
-                Notification.PostTicker($"~r~Riders TEST: All bike models FAILED to load!", true);
+                Notification.Show($"~r~Riders TEST: All bike models FAILED to load!", true);
                 return;
             }
 
             string displayBikes = mixed ? string.Join("/", bikeNames) : bikeNames[0];
-            Notification.PostTicker($"~y~Riders TEST: Spawning ~w~{groupCfg.Name}~y~ ({count}x {displayBikes}) close to you...", true);
+            Notification.Show($"~y~Riders TEST: Spawning ~w~{groupCfg.Name}~y~ ({count}x {displayBikes}) close to you...", true);
 
             // Load ped models
             var pedEntries = new List<Model>();
@@ -273,11 +273,11 @@ namespace StreetRiders
             if (group.PedHandles.Count > 0)
             {
                 _activeGroups.Add(group);
-                Notification.PostTicker($"~g~Riders TEST: {group.PedHandles.Count}x ~w~{groupCfg.Name}~g~ spawned! (group {_activeGroups.Count})", true);
+                Notification.Show($"~g~Riders TEST: {group.PedHandles.Count}x ~w~{groupCfg.Name}~g~ spawned! (group {_activeGroups.Count})", true);
             }
             else
             {
-                Notification.PostTicker("~r~Riders TEST: Spawn failed - no peds created!", true);
+                Notification.Show("~r~Riders TEST: Spawn failed - no peds created!", true);
             }
         }
 
@@ -314,14 +314,14 @@ namespace StreetRiders
             // Also clean natural rider tracking
             _riders.Clear();
 
-            Notification.PostTicker($"~o~Riders TEST: Cleaned {pedCount} riders, all groups removed", true);
+            Notification.Show($"~o~Riders TEST: Cleaned {pedCount} riders, all groups removed", true);
         }
 
         private void TrySpawnGroup()
         {
             if (_activeGroups.Count >= _maxGroups)
             {
-                if (_debug) Notification.PostTicker($"~o~Riders: Max groups ({_activeGroups.Count}/{_maxGroups})", true);
+                if (_debug) Notification.Show($"~o~Riders: Max groups ({_activeGroups.Count}/{_maxGroups})", true);
                 return;
             }
 
@@ -330,7 +330,7 @@ namespace StreetRiders
             int currentHour = Function.Call<int>(Hash.GET_CLOCK_HOURS);
 
             if (_debug)
-                Notification.PostTicker($"~y~Riders: Spawn attempt | Zone: ~w~{playerZone}~y~ | Hour: {currentHour}h | Active: {_activeGroups.Count}/{_maxGroups}", true);
+                Notification.Show($"~y~Riders: Spawn attempt | Zone: ~w~{playerZone}~y~ | Hour: {currentHour}h | Active: {_activeGroups.Count}/{_maxGroups}", true);
 
             // Filter groups by zone (always enforced) and per-group active hours
             // TestMode only bypasses hour restrictions for automatic spawning
@@ -347,12 +347,12 @@ namespace StreetRiders
                 if (hourOk)
                     candidates.Add(gc);
                 else if (_debug)
-                    Notification.PostTicker($"~o~Riders: {gc.Name} outside hours ({gc.ActiveHourStart}h-{gc.ActiveHourEnd}h)", true);
+                    Notification.Show($"~o~Riders: {gc.Name} outside hours ({gc.ActiveHourStart}h-{gc.ActiveHourEnd}h)", true);
             }
 
             if (candidates.Count == 0)
             {
-                if (_debug) Notification.PostTicker($"~r~Riders: No groups for zone {playerZone} at {currentHour}h", true);
+                if (_debug) Notification.Show($"~r~Riders: No groups for zone {playerZone} at {currentHour}h", true);
                 return;
             }
 
@@ -360,13 +360,13 @@ namespace StreetRiders
             if (groupCfg == null) return;
 
             if (_debug)
-                Notification.PostTicker($"~y~Riders: Picked ~w~{groupCfg.Name}~y~ ({candidates.Count} candidates)", true);
+                Notification.Show($"~y~Riders: Picked ~w~{groupCfg.Name}~y~ ({candidates.Count} candidates)", true);
 
             Vector3 spawnPos;
             float spawnHeading;
             if (!FindRoadNode(playerPos, _spawnDistMin, _spawnDistMax, out spawnPos, out spawnHeading))
             {
-                if (_debug) Notification.PostTicker("~r~Riders: No road node found", true);
+                if (_debug) Notification.Show("~r~Riders: No road node found", true);
                 return;
             }
 
@@ -434,13 +434,13 @@ namespace StreetRiders
 
             if (bikeModels.Count == 0)
             {
-                if (_debug) Notification.PostTicker("~r~Riders: All bike models FAILED to load", true);
+                if (_debug) Notification.Show("~r~Riders: All bike models FAILED to load", true);
                 return;
             }
 
             string displayBikes = mixed ? string.Join("/", bikeNames) : bikeNames[0];
             if (_debug)
-                Notification.PostTicker($"~y~Riders: Loading {count}x ~w~{displayBikes}~y~ ({(isTerritory ? "Territory" : "GoAway")})...", true);
+                Notification.Show($"~y~Riders: Loading {count}x ~w~{displayBikes}~y~ ({(isTerritory ? "Territory" : "GoAway")})...", true);
 
             // Load ped models in parallel
             var pedEntries = new List<Model>();
@@ -481,7 +481,7 @@ namespace StreetRiders
                 Model pedModel = pedEntries[i];
                 if (!pedModel.IsLoaded)
                 {
-                    if (_debug) Notification.PostTicker($"~r~Riders: Ped #{i} failed to load", true);
+                    if (_debug) Notification.Show($"~r~Riders: Ped #{i} failed to load", true);
                     pedModel.MarkAsNoLongerNeeded();
                     continue;
                 }
@@ -497,7 +497,7 @@ namespace StreetRiders
                 Vehicle bike = World.CreateVehicle(bikeModel, pos, spawnHeading);
                 if (bike == null)
                 {
-                    if (_debug) Notification.PostTicker($"~r~Riders: CreateVehicle #{i} failed", true);
+                    if (_debug) Notification.Show($"~r~Riders: CreateVehicle #{i} failed", true);
                     pedModel.MarkAsNoLongerNeeded();
                     continue;
                 }
@@ -512,7 +512,7 @@ namespace StreetRiders
                 Ped ped = World.CreatePed(pedModel, pos);
                 if (ped == null)
                 {
-                    if (_debug) Notification.PostTicker($"~r~Riders: CreatePed #{i} failed", true);
+                    if (_debug) Notification.Show($"~r~Riders: CreatePed #{i} failed", true);
                     bike.Delete();
                     pedModel.MarkAsNoLongerNeeded();
                     continue;
@@ -595,7 +595,7 @@ namespace StreetRiders
             {
                 _activeGroups.Add(group);
                 if (_debug)
-                    Notification.PostTicker($"~g~Riders: {group.PedHandles.Count}x {groupCfg.Name} spawned [{playerZone}]", true);
+                    Notification.Show($"~g~Riders: {group.PedHandles.Count}x {groupCfg.Name} spawned [{playerZone}]", true);
             }
         }
 

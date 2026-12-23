@@ -50,13 +50,13 @@ namespace StreetRiders
                     state.RemountActive = false;
                     state.WasInVehicle = false;
                     RemoveRiderBlip(state);
-                    ped.Task.Wander();
+                    ped.Task.WanderAround();
                     Function.Call(Hash.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, ped.Handle, false);
                     ped.MarkAsNoLongerNeeded();
                     _riders.Remove(handle);
 
                     if (_debug)
-                        Notification.PostTicker("~g~Riders: bike handed to player, rider released", true);
+                        Notification.Show("~g~Riders: bike handed to player, rider released", true);
                     continue;
                 }
 
@@ -99,14 +99,14 @@ namespace StreetRiders
                     ReleasePursuingCops(ped.Handle);
                     ped.Task.LeaveVehicle();
                     Script.Wait(0);
-                    ped.Task.Wander();
+                    ped.Task.WanderAround();
                     Function.Call(Hash.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, ped.Handle, false);
                     ped.MarkAsNoLongerNeeded();
                     bike.MarkAsNoLongerNeeded();
                     RemoveRiderBlip(state);
                     _riders.Remove(handle);
                     if (_debug)
-                        Notification.PostTicker($"~o~Riders: ped released (bike {(bike.IsInWater ? "in water" : "destroyed")})", true);
+                        Notification.Show($"~o~Riders: ped released (bike {(bike.IsInWater ? "in water" : "destroyed")})", true);
                     continue;
                 }
 
@@ -118,7 +118,7 @@ namespace StreetRiders
                     RetaskRiderToGroup(ped, state);
                     state.LastMovingTime = now;
                     if (_debug)
-                        Notification.PostTicker("~o~Rider retasked (idle on bike >5s)", true);
+                        Notification.Show("~o~Rider retasked (idle on bike >5s)", true);
                 }
 
                 // Skip wheelie if disabled for this group
@@ -194,7 +194,7 @@ namespace StreetRiders
                                 Function.Call(Hash.TASK_VEHICLE_CHASE, cop.Handle, ped.Handle);
 
                                 if (_debug)
-                                    Notification.PostTicker("POLICE: VEHICLE CHASE (locked)", true);
+                                    Notification.Show("POLICE: VEHICLE CHASE (locked)", true);
                             }
                         }
                         else
@@ -423,7 +423,7 @@ namespace StreetRiders
             {
                 state.RemountActive = false;
                 ReleaseBikeForPlayer(state.LastBikeHandle);
-                ped.Task.Wander();
+                ped.Task.WanderAround();
                 Function.Call(Hash.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, ped.Handle, false);
                 RemoveRiderBlip(state);
                 ped.MarkAsNoLongerNeeded();
@@ -454,7 +454,7 @@ namespace StreetRiders
                 state.RemountLastTaskTime = now;
 
                 if (_debug)
-                    Notification.PostTicker($"~y~Remount: ENTER_VEHICLE (dist:{dist:F1}m)", true);
+                    Notification.Show($"~y~Remount: ENTER_VEHICLE (dist:{dist:F1}m)", true);
                 return;
             }
 
@@ -479,20 +479,20 @@ namespace StreetRiders
                 state.RemountLastTaskTime = now;
 
                 if (_debug)
-                    Notification.PostTicker($"~y~Remount: GO_TO (dist:{dist:F1}m{(pedIsStill ? " UNSTUCK" : "")})", true);
+                    Notification.Show($"~y~Remount: GO_TO (dist:{dist:F1}m{(pedIsStill ? " UNSTUCK" : "")})", true);
             }
             else
             {
                 state.RemountActive = false;
                 ReleaseBikeForPlayer(state.LastBikeHandle);
-                ped.Task.Wander();
+                ped.Task.WanderAround();
                 Function.Call(Hash.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, ped.Handle, false);
                 RemoveRiderBlip(state);
                 ped.MarkAsNoLongerNeeded();
                 _riders.Remove(ped.Handle);
 
                 if (_debug)
-                    Notification.PostTicker($"~r~Remount: ABANDONED (dist:{dist:F1}m)", true);
+                    Notification.Show($"~r~Remount: ABANDONED (dist:{dist:F1}m)", true);
                 return;
             }
 
@@ -529,7 +529,7 @@ namespace StreetRiders
                     }
 
                     if (_debug)
-                        Notification.PostTicker($"~o~Remount: FORCE WARP (last resort)", true);
+                        Notification.Show($"~o~Remount: FORCE WARP (last resort)", true);
                     return;
                 }
             }

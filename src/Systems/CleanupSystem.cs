@@ -60,13 +60,13 @@ namespace StreetRiders
                             // Bike destroyed or in water: release naturally
                             ReleasePursuingCops(ped.Handle);
                             ped.Task.LeaveVehicle();
-                            ped.Task.Wander();
+                            ped.Task.WanderAround();
                             Function.Call(Hash.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, ped.Handle, false);
                             ped.MarkAsNoLongerNeeded();
                             v.MarkAsNoLongerNeeded();
                             remove = true;
                             if (_debug)
-                                Notification.PostTicker($"~o~Riders: cleanup - bike {(v.IsInWater ? "submerged" : "wrecked")}", true);
+                                Notification.Show($"~o~Riders: cleanup - bike {(v.IsInWater ? "submerged" : "wrecked")}", true);
                         }
                     }
 
@@ -149,7 +149,7 @@ namespace StreetRiders
                             // Leader has been invalid for long enough — actually promote
                             group.LeaderLostTime = 0;
                             if (_debug)
-                                Notification.PostTicker($"~o~Riders: {group.ConfigName} leader lost, promoting...", true);
+                                Notification.Show($"~o~Riders: {group.ConfigName} leader lost, promoting...", true);
                             PromoteNewLeader(group);
                         }
                         // else: still within grace period, keep the current leader handle
@@ -217,7 +217,7 @@ namespace StreetRiders
             }
 
             if (_debug)
-                Notification.PostTicker($"~g~Riders: {group.ConfigName} new leader promoted!", true);
+                Notification.Show($"~g~Riders: {group.ConfigName} new leader promoted!", true);
         }
 
         private void RefreshDestinations()
@@ -263,7 +263,7 @@ namespace StreetRiders
                 {
                     group.Destination = newDest;
                     RetaskEntireGroup(group);
-                    if (_debug) Notification.PostTicker($"~b~Riders: {group.ConfigName} new dest ({(group.IsTerritory ? "Territory" : "GoAway")})", true);
+                    if (_debug) Notification.Show($"~b~Riders: {group.ConfigName} new dest ({(group.IsTerritory ? "Territory" : "GoAway")})", true);
                 }
             }
         }
@@ -345,7 +345,7 @@ namespace StreetRiders
                 cop.MarkAsNoLongerNeeded();
 
                 if (_debug)
-                    Notification.PostTicker("~b~Riders: Cop released from pursuit (target gone)", true);
+                    Notification.Show("~b~Riders: Cop released from pursuit (target gone)", true);
             }
         }
 

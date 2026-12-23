@@ -22,7 +22,7 @@ namespace StreetRiders
     /// </summary>
     public partial class StreetRidersScript : Script
     {
-        private static readonly string VERSION = "2.0.1";
+        private static readonly string VERSION = "2.0.2";
         public StreetRidersScript()
         {
             _bikeConfigs = new Dictionary<string, WheelieConfig>(StringComparer.OrdinalIgnoreCase);
@@ -33,7 +33,7 @@ namespace StreetRiders
             KeyDown += OnKeyDown;
             Aborted += OnAborted;
 
-            Notification.PostTicker($"~g~Street Riders v{VERSION}: Loaded! {_groupConfigs.Count} groups, {_bikeConfigs.Count} bike configs", true);
+            Notification.Show($"~g~Street Riders v{VERSION}: Loaded! {_groupConfigs.Count} groups, {_bikeConfigs.Count} bike configs", true);
         }
 
         // =========================================================================
@@ -77,14 +77,14 @@ namespace StreetRiders
                 RefreshAllBlips();
                 string zone = GetZoneName(Game.Player.Character.Position);
                 int hour = Function.Call<int>(Hash.GET_CLOCK_HOURS);
-                Notification.PostTicker($"~y~Riders Debug: {(_debug ? "ON" : "OFF")} | Zone: {zone} | Hour: {hour}h | Riders: {_riders.Count} | Groups: {_activeGroups.Count}", true);
+                Notification.Show($"~y~Riders Debug: {(_debug ? "ON" : "OFF")} | Zone: {zone} | Hour: {hour}h | Riders: {_riders.Count} | Groups: {_activeGroups.Count}", true);
             }
 
             if (e.KeyCode == _reloadKey)
             {
                 LoadConfig();
                 RefreshAllBlips();
-                Notification.PostTicker($"~g~Street Riders: Reloaded! ({_groupConfigs.Count} groups) {(_testMode ? "~y~[TEST MODE]" : "")}", true);
+                Notification.Show($"~g~Street Riders: Reloaded! ({_groupConfigs.Count} groups) {(_testMode ? "~y~[TEST MODE]" : "")}", true);
             }
 
             // ===== Follow Player Toggle =====

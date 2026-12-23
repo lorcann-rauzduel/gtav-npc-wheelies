@@ -324,7 +324,7 @@ namespace StreetRiders
                         _bikeConfigsNoFall[key] = ReadBikeOverride(vehiclesPath, "Bike_" + key + "_NoFall", overrideCfg);
 
                         if (_debug)
-                            Notification.PostTicker("Loaded override: " + key + " | TargetPitch: " + overrideCfg.TargetPitch, true);
+                            Notification.Show("Loaded override: " + key + " | TargetPitch: " + overrideCfg.TargetPitch, true);
                     }
                 }
             }

@@ -2,6 +2,11 @@
 
 All notable changes to Street Riders are documented here.
 
+## [2.0.2] - Unreleased
+
+### Fixed
+- **The mod now starts with the regular ScriptHookVDotNet (3.6.0 or later)**: it used to crash on startup, with no message in game, unless ScriptHookVDotNet Enhanced was installed.
+
 ## [2.0.1] - 2026-09-06
 
 ### Fixed

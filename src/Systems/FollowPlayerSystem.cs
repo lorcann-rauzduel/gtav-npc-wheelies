@@ -124,7 +124,7 @@ namespace StreetRiders
                         group.PlayerWasInVehicle = playerMounted;
 
                         if (_debug)
-                            Notification.PostTicker($"~g~Bodyguard: {group.ConfigName} disengaging, remounting", true);
+                            Notification.Show($"~g~Bodyguard: {group.ConfigName} disengaging, remounting", true);
                     }
                 }
 
@@ -155,7 +155,7 @@ namespace StreetRiders
                             }
 
                             if (_debug)
-                                Notification.PostTicker($"~g~Bodyguard: {group.ConfigName} combat over, resuming", true);
+                                Notification.Show($"~g~Bodyguard: {group.ConfigName} combat over, resuming", true);
                         }
                         continue;
                     }
@@ -171,7 +171,7 @@ namespace StreetRiders
                             TaskGroupCombat(group, attacker);
 
                             if (_debug)
-                                Notification.PostTicker($"~r~Bodyguard: {group.ConfigName} engaging threat!", true);
+                                Notification.Show($"~r~Bodyguard: {group.ConfigName} engaging threat!", true);
 
                             Function.Call(Hash.CLEAR_ENTITY_LAST_DAMAGE_ENTITY, Game.Player.Character.Handle);
                             continue;
@@ -207,7 +207,7 @@ namespace StreetRiders
                         {
                             PromoteNewLeader(group);
                             group.LeaderStuckStartTime = 0;
-                            if (_debug) Notification.PostTicker("~o~Follow: Leader stuck (speed 0), promoting new one", true);
+                            if (_debug) Notification.Show("~o~Follow: Leader stuck (speed 0), promoting new one", true);
                             
                             RetaskEntireGroup(group);
                             continue;
@@ -280,7 +280,7 @@ namespace StreetRiders
                         RetaskGroupFollowPlayer(group, playerVeh);
 
                         if (_debug)
-                            Notification.PostTicker($"~g~Follow: {group.ConfigName} now following player!", true);
+                            Notification.Show($"~g~Follow: {group.ConfigName} now following player!", true);
                     }
                 }
                 // =====================================================================
@@ -300,7 +300,7 @@ namespace StreetRiders
                                 group.FollowMode = GroupFollowMode.Autonomous;
                                 PromoteNewLeader(group);
                                 if (_debug)
-                                    Notification.PostTicker($"~o~Follow: {group.ConfigName} leader takes over (player dismounted)", true);
+                                    Notification.Show($"~o~Follow: {group.ConfigName} leader takes over (player dismounted)", true);
                             }
                             else
                             {
@@ -315,7 +315,7 @@ namespace StreetRiders
                                     SetupFreestyleWaypoints(group, playerPos);
                                     RetaskFreestyleLoop(group);
                                     if (_debug)
-                                        Notification.PostTicker($"~b~Follow: {group.ConfigName} freestyle near player!", true);
+                                        Notification.Show($"~b~Follow: {group.ConfigName} freestyle near player!", true);
                                 }
                                 else
                                 {
@@ -331,7 +331,7 @@ namespace StreetRiders
                                     }
                                     StopGroupNearPlayer(group, playerPos);
                                     if (_debug)
-                                        Notification.PostTicker($"~y~Follow: {group.ConfigName} waiting for player", true);
+                                        Notification.Show($"~y~Follow: {group.ConfigName} waiting for player", true);
                                 }
                             }
                         }
@@ -347,7 +347,7 @@ namespace StreetRiders
                         group.FollowMode = GroupFollowMode.Autonomous;
                         RetaskEntireGroup(group);
                         if (_debug)
-                            Notification.PostTicker($"~o~Follow: {group.ConfigName} stopped (wrong vehicle)", true);
+                            Notification.Show($"~o~Follow: {group.ConfigName} stopped (wrong vehicle)", true);
                         continue;
                     }
 
@@ -440,7 +440,7 @@ namespace StreetRiders
                         group.FollowMode = GroupFollowMode.Autonomous;
                         RetaskEntireGroup(group);
                         if (_debug)
-                            Notification.PostTicker($"~o~Follow: {group.ConfigName} lost player ({closestFollowDist:0}m > {_followLoseRadius}m)", true);
+                            Notification.Show($"~o~Follow: {group.ConfigName} lost player ({closestFollowDist:0}m > {_followLoseRadius}m)", true);
                         continue;
                     }
 
@@ -452,7 +452,7 @@ namespace StreetRiders
                         group.FollowMode = GroupFollowMode.Autonomous;
                         RetaskEntireGroup(group);
                         if (_debug)
-                            Notification.PostTicker($"~o~Follow: {group.ConfigName} riders take lead (player slow: {playerVeh.Speed:0.0} m/s < {_dynamicSpeedThreshold} m/s)", true);
+                            Notification.Show($"~o~Follow: {group.ConfigName} riders take lead (player slow: {playerVeh.Speed:0.0} m/s < {_dynamicSpeedThreshold} m/s)", true);
                         continue;
                     }
                 }
@@ -483,7 +483,7 @@ namespace StreetRiders
                         }
 
                         if (_debug)
-                            Notification.PostTicker($"~g~Follow: {group.ConfigName} resuming follow!", true);
+                            Notification.Show($"~g~Follow: {group.ConfigName} resuming follow!", true);
                         continue;
                     }
 
@@ -535,7 +535,7 @@ namespace StreetRiders
                                 group.FreestyleLastRetask = now;
 
                                 if (_debug)
-                                    Notification.PostTicker($"~b~Freestyle: retasked idle rider", true);
+                                    Notification.Show($"~b~Freestyle: retasked idle rider", true);
                             }
                         }
                     }
@@ -615,7 +615,7 @@ namespace StreetRiders
                                     Function.Call(Hash.SET_PED_CONFIG_FLAG, ped.Handle, 184, true);
                                     if (st != null) st.RemountLastTaskTime = now;
                                     if (_debug)
-                                        Notification.PostTicker($"~y~Follow: rider broke scenario, following player ({distToPlayer:0.0}m)", true);
+                                        Notification.Show($"~y~Follow: rider broke scenario, following player ({distToPlayer:0.0}m)", true);
                                 }
                             }
                             else
@@ -808,7 +808,7 @@ namespace StreetRiders
             group.FreestyleLastRefresh = Game.GameTime;
 
             if (_debug)
-                Notification.PostTicker($"~b~Freestyle waypoints: A={nodeA.DistanceTo(playerPos):0}m  B={nodeB.DistanceTo(playerPos):0}m  span={nodeA.DistanceTo(nodeB):0}m", true);
+                Notification.Show($"~b~Freestyle waypoints: A={nodeA.DistanceTo(playerPos):0}m  B={nodeB.DistanceTo(playerPos):0}m  span={nodeA.DistanceTo(nodeB):0}m", true);
         }
 
         /// <summary>
@@ -934,7 +934,7 @@ namespace StreetRiders
                     group.FollowMode = GroupFollowMode.Autonomous;
                     group.RidersInScenario = false;
                     RetaskEntireGroup(group);
-                    Notification.PostTicker($"~o~Follow: {group.ConfigName} stopped following", true);
+                    Notification.Show($"~o~Follow: {group.ConfigName} stopped following", true);
                     return;
                 }
             }
@@ -945,7 +945,7 @@ namespace StreetRiders
 
             if (!validVeh)
             {
-                Notification.PostTicker("~r~Follow: Get in a vehicle first!", true);
+                Notification.Show("~r~Follow: Get in a vehicle first!", true);
                 return;
             }
 
@@ -974,14 +974,14 @@ namespace StreetRiders
 
             if (nearest == null)
             {
-                Notification.PostTicker("~r~Follow: No rider group nearby!", true);
+                Notification.Show("~r~Follow: No rider group nearby!", true);
                 return;
             }
 
             nearest.FollowMode = GroupFollowMode.FollowingPlayer;
             nearest.PlayerWasInVehicle = true;
             RetaskGroupFollowPlayer(nearest, playerVeh);
-            Notification.PostTicker($"~g~Follow: {nearest.ConfigName} now following you!", true);
+            Notification.Show($"~g~Follow: {nearest.ConfigName} now following you!", true);
         }
     }
 }
